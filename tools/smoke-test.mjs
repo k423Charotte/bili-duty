@@ -1,4 +1,4 @@
-/**
+﻿/**
  * bili-duty Host 半的离线冒烟测试（不连 DSH、不碰真实 $DSH_HOME）。
  *
  * 覆盖：默认值合并、runs 追加与回读、seen 追加与统计刷新、
@@ -212,7 +212,7 @@ check('导出了 inject=[timer, tools]', JSON.stringify(mod.inject) === '["timer
 
 mod.apply(ctx, {})
 
-check('注册了 13 个工具', registeredTools.length === 13, registeredTools.map((t) => t.name))
+check('注册了 14 个工具', registeredTools.length === 14, registeredTools.map((t) => t.name))
 for (const name of ['bili_duty_info', 'bili_duty_run_add', 'bili_duty_seen_query', 'bili_duty_seen_add', 'bili_duty_verify_in', 'bili_duty_comment_send', 'bili_duty_login_start', 'bili_duty_login_poll', 'bili_duty_whoami', 'bili_duty_search', 'bili_duty_video', 'bili_duty_subtitles', 'bili_duty_comments']) {
   check(`工具存在：${name}`, registeredTools.some((t) => t.name === name))
 }
@@ -230,7 +230,7 @@ for (const dispose of effects) if (typeof dispose === 'function') dispose()
 check('卸载后路由全清空', routes.size === 0, [...routes.keys()])
 check('卸载后 index 注入也撤销', taps.length === 0, taps.length)
 mod.apply(ctx, {})
-check('重载后能重新注册（无 duplicate）', routes.size === 10 && registeredTools.length === 26, { routes: routes.size, tools: registeredTools.length })
+check('重载后能重新注册（无 duplicate）', routes.size === 10 && registeredTools.length === 28, { routes: routes.size, tools: registeredTools.length })
 
 console.log('\n[1.5] 客户端半自检：心跳回执与诊断路由')
 {
@@ -473,7 +473,7 @@ console.log('\n[12] webServer 后到（冷启动竞态）：路由必须等服�
   mod.apply(lateCtx, {})
   check('webServer 未就绪时不报错、也不注册路由', lateRoutes.size === 0, [...lateRoutes.keys()])
   check('排了一个 webServer 注入等待', injectRequests.length === 1 && injectRequests[0].names.includes('webServer'), injectRequests.map((r) => r.names))
-  check('工具照常注册（不依赖 webServer）', lateTools.length === 13, lateTools.length)
+  check('工具照常注册（不依赖 webServer）', lateTools.length === 14, lateTools.length)
 
   // 服务就绪 → 触发注入回调
   injectRequests[0].callback(scopedCtx)
@@ -955,3 +955,5 @@ if (fail === 0) {
   console.log('有失败项，临时目录保留供排查')
 }
 process.exit(fail === 0 ? 0 : 1)
+
+
