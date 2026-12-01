@@ -75,7 +75,7 @@ try {
   applyThrew = String(err?.message || err)
 }
 check('apply 没有抛错（可选依赖缺失只降级）', applyThrew === null, applyThrew)
-check('注册了 14 个工具', registeredTools.length === 14, registeredTools.map((t) => t.name))
+check('注册了 15 个工具', registeredTools.length === 15, registeredTools.map((t) => t.name))
 check('工具名都带 bili_duty_ 前缀', registeredTools.every((t) => t.name.startsWith('bili_duty_')))
 
 console.log('\n[3] 新用户看到的默认值')
@@ -132,4 +132,5 @@ console.log(fail === 0
   ? '新用户旅程：全部通过（临时目录已清理）'
   : '有失败项 —— 新用户会在这一步卡住，先修它')
 process.exit(fail === 0 ? 0 : 1)
+
 
